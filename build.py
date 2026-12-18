@@ -681,7 +681,6 @@ def page_dashboard():
   </main>
 </div>
 <div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
-<script src="assets/js/app.js"></script>
 <script src="assets/js/dashboard.js"></script>
 """
     return head("لوحة التحكم — دكّان", "لوحة تحكم متجرك: الطلبات، المنتجات، العملاء، الشحن، والثيمات.", "", bare=True) + body + "</body></html>"
@@ -764,7 +763,6 @@ def page_store():
     </div>
   </div>
 </div>
-<script src="assets/js/app.js"></script>
 <script src="assets/js/store.js"></script>
 """
     return head("المتجر — دكّان", "متجر دكّان التجريبي: منتجات، سلة، ودفع عند الاستلام.", "", bare=True) + body + "</body></html>"
@@ -797,7 +795,6 @@ def page_product():
 </aside>
 <div class="modal" id="checkoutModal"><div class="modal-box"><h3>إتمام الطلب</h3><p class="muted small">افتح صفحة المتجر لإتمام الطلب.</p><a class="btn btn-primary" href="store.html">المتجر</a></div></div>
 <div class="modal" id="successBox"><div class="modal-box"></div></div>
-<script src="assets/js/app.js"></script>
 <script src="assets/js/store.js"></script>
 """
     return head("منتج — دكّان", "تفاصيل المنتج في متجر دكّان.", "", bare=True) + body + "</body></html>"
