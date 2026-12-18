@@ -669,7 +669,7 @@ document.getElementById('loginForm').addEventListener('submit', function(e){
 def page_dashboard():
     items = [("overview", "📊", "نظرة عامة"), ("orders", "🧾", "الطلبات"), ("products", "📦", "المنتجات"),
              ("customers", "👥", "العملاء"), ("addons", "🧩", "الإضافات"), ("catalog", "📥", "Easy Catalog"),
-             ("landing", "🖥️", "صفحات الهبوط"), ("upsells", "📈", "Upsell"), ("team", "👤", "المدراء"),
+             ("landing", "🖥️", "صفحات الهبوط"), ("upsells", "📈", "Upsell"), ("team", "👤", "المدراء"), ("themes", "🎨", "الثيمات"),
              ("settings", "⚙️", "الإعدادات")]
     nav = "".join('<button data-view="%s"%s><span class="ico">%s</span>%s</button>' % (k, ' class="active"' if k == "overview" else "", i, t) for k, i, t in items)
     body = f"""

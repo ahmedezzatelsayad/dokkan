@@ -132,6 +132,13 @@ export default {
         const sub = mm[2] || '';
 
         if (sub === '' && m === 'GET') return json({ store: acc.store, role: acc.role, perms: acc.perms });
+        if (sub === '' && m === 'PATCH') {
+          if (acc.role !== 'owner') return json({ error: 'owner only' }, 403);
+          const f = ['name', 'theme', 'color', 'shipping', 'cod', 'category'].filter(k => body[k] !== undefined);
+          if (f.length) await env.DB.prepare('UPDATE stores SET ' + f.map(k => k + '=?').join(',') + ' WHERE id=?')
+            .bind(...f.map(k => body[k]), mm[1]).run();
+          return json({ store: await env.DB.prepare('SELECT * FROM stores WHERE id=?').bind(mm[1]).first() });
+        }
 
         if (sub === '/overview' && m === 'GET') {
           const orders = await env.DB.prepare('SELECT * FROM orders WHERE store_id=? ORDER BY created_at DESC').bind(mm[1]).all();

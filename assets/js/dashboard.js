@@ -4,7 +4,7 @@
   var api = window.DK_API;
   var storeId = localStorage.getItem('dokkan.storeId') || '';
   var store = null, role = 'owner', perms = {}, state = { orders: [], products: [], coupons: [], upsells: [], managers: [], sources: [], pages: [], addons: [] };
-  var view = 'overview', orderFilter = 'الكل', orderQuery = '', prodQuery = '';
+  var view = (location.hash || '#overview').slice(1), orderFilter = 'الكل', orderQuery = '', prodQuery = '';
 
   var el = function (id) { return document.getElementById(id); };
   var esc = DK.esc, money = DK.money;
@@ -205,15 +205,25 @@
       '<div class="field"><label>الرابط</label><input id="stSlug" value="' + esc(store.slug) + '" dir="ltr" disabled></div>' +
       '<div class="field"><label>لون المتجر</label><input id="stColor" type="color" value="' + esc(store.color) + '" style="height:46px;padding:4px"></div>' +
       '<div class="field"><label>رسوم الشحن</label><input id="stShip" type="number" value="' + (store.shipping || 45) + '"></div></div>' +
-      '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="store.html?store=' + encodeURIComponent(store.slug) + '" target="_blank">افتح المتجر</a>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="saveSettings">حفظ</button><a class="btn btn-ghost" href="store.html?store=' + encodeURIComponent(store.slug) + '" target="_blank">افتح المتجر</a>' +
       '<button class="btn btn-ghost" id="logout">خروج</button></div>' +
       '<p class="small muted" style="margin-top:14px">البيانات على Cloudflare D1 (SQLite) — مستخدمين، متاجر، صلاحيات، منتجات، طلبات، إضافات.</p></div></div>';
   }
 
-  var views = { overview: overview, orders: orders, products: products, customers: customers, addons: addons, catalog: catalog, landing: landing, upsells: upsells, team: team, settings: settings };
-  var names = { overview: 'نظرة عامة', orders: 'الطلبات', products: 'المنتجات', customers: 'العملاء', addons: 'الإضافات', catalog: 'Easy Catalog', landing: 'صفحات الهبوط', upsells: 'Upsell', team: 'المدراء', settings: 'الإعدادات' };
+  function themes() {
+    var cur = (store && store.theme) || 'general';
+    return '<div class="panel"><div class="panel-head"><h3>ثيمات المتجر</h3><div class="spacer"></div><span class="small muted">الثيم الحالي: ' + DK.themeById(cur).name + '</span></div><div class="panel-body"><div class="theme-grid">' +
+      DK.THEMES.map(function (t) {
+        return '<div class="theme"><div class="shot" style="background:linear-gradient(135deg,' + t.g[0] + ',' + t.g[1] + ')"><span>' + t.emoji + ' ' + t.name + '</span></div>' +
+          '<div class="meta"><div><b>' + t.name + '</b><small>' + t.cat + '</small></div><button class="btn btn-sm ' + (cur === t.id ? 'btn-ok' : 'btn-ghost') + '" data-theme="' + t.id + '">' + (cur === t.id ? 'مستخدم' : 'تفعيل') + '</button></div></div>';
+      }).join('') + '</div></div></div>';
+  }
+
+  var views = { overview: overview, orders: orders, products: products, customers: customers, addons: addons, catalog: catalog, landing: landing, upsells: upsells, team: team, themes: themes, settings: settings };
+  var names = { overview: 'نظرة عامة', orders: 'الطلبات', products: 'المنتجات', customers: 'العملاء', addons: 'الإضافات', catalog: 'Easy Catalog', landing: 'صفحات الهبوط', upsells: 'Upsell', team: 'المدراء', themes: 'الثيمات', settings: 'الإعدادات' };
 
   function render() {
+    if (location.hash.slice(1) !== view) history.replaceState(null, '', '#' + view);
     el('view').innerHTML = (views[view] || overview)();
     document.querySelectorAll('.snav button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === view); });
     if (el('viewTitle')) el('viewTitle').textContent = names[view] || '';
@@ -224,10 +234,20 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-view],[data-del],[data-edit],[data-del-order],[data-del-upsell],[data-del-manager],[data-addon],#addProd,#catImport,#lpImport,#upAdd,#mgAdd,#logout');
+    var t = e.target.closest('[data-view],[data-del],[data-edit],[data-del-order],[data-del-upsell],[data-del-manager],[data-addon],[data-theme],#addProd,#catImport,#lpImport,#upAdd,#mgAdd,#logout,#saveSettings');
     if (!t) return;
     if (t.hasAttribute('data-view')) { view = t.getAttribute('data-view'); render(); return; }
     if (t.id === 'logout') { api.logout(); localStorage.removeItem('dokkan.storeId'); location.href = 'login.html'; return; }
+    if (t.hasAttribute('data-theme')) {
+      var th = t.getAttribute('data-theme'), tt = DK.themeById(th);
+      api.updateStore(storeId, { theme: th, color: tt.g[0] }).then(function (r) { store = r.store; DK.toast('الثيم اتفعّل على المتجر'); render(); }).catch(function (err) { DK.toast(err.message); });
+      return;
+    }
+    if (t.id === 'saveSettings') {
+      api.updateStore(storeId, { name: el('stName').value, color: el('stColor').value, shipping: Number(el('stShip').value) || 45 })
+        .then(function (r) { store = r.store; DK.toast('الإعدادات اتحفظت'); render(); }).catch(function (err) { DK.toast(err.message); });
+      return;
+    }
     if (t.id === 'addProd') return openProduct();
     if (t.hasAttribute('data-edit')) return openProduct(t.getAttribute('data-edit'));
     if (t.hasAttribute('data-del')) { api.deleteProduct(storeId, t.getAttribute('data-del')).then(loadAll).then(function () { DK.toast('اتحذف'); }); return; }

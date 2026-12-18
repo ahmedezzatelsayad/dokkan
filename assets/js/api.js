@@ -33,6 +33,7 @@
 
     createStore: (data) => req('/api/stores', 'POST', data),
     store: (id) => req('/api/stores/' + id),
+    updateStore: (id, data) => req('/api/stores/' + id, 'PATCH', data),
     overview: (id) => req('/api/stores/' + id + '/overview'),
 
     products: (id) => req('/api/stores/' + id + '/products'),
