@@ -51,9 +51,9 @@ def head(title, desc, active="", bare=False):
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#5B3DF5">
 <link rel="icon" href="{FAVICON}">
-<link rel="stylesheet" href="assets/css/styles.css">
-<script src="assets/js/app.js"></script>
-<script src="assets/js/api.js"></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/api.js?v=3"></script>
 </head>
 <body>
 {chrome}
@@ -694,7 +694,7 @@ def page_dashboard():
   </main>
 </div>
 <div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
-<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/dashboard.js?v=3"></script>
 """
     return head("لوحة التحكم — دكّان", "لوحة تحكم متجرك: الطلبات، المنتجات، العملاء، الشحن، والثيمات.", "", bare=True) + body + "</body></html>"
 
@@ -776,7 +776,7 @@ def page_store():
     </div>
   </div>
 </div>
-<script src="assets/js/store.js"></script>
+<script src="assets/js/store.js?v=3"></script>
 """
     return head("المتجر — دكّان", "متجر دكّان التجريبي: منتجات، سلة، ودفع عند الاستلام.", "", bare=True) + body + "</body></html>"
 
