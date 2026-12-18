@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B3DF5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script src="assets/js/app.js"></script>
+<script src="assets/js/api.js"></script>
 </head>
 <body>
 <div class="topbar">إنشاء المتجر مجاني · <b>4 قروش</b> فقط عن كل طلب · جاهز في أقل من 10 دقائق</div>
@@ -52,9 +53,15 @@ document.getElementById('loginForm').addEventListener('submit', function(e){
   if(pass.length < 8){ document.getElementById('lPass').closest('.field').classList.add('invalid'); ok=false; }
   else document.getElementById('lPass').closest('.field').classList.remove('invalid');
   if(!ok) return;
-  localStorage.setItem('dokkan.session', JSON.stringify({email:email, at:Date.now()}));
-  DK.toast('أهلًا بيك تاني 👋');
-  setTimeout(function(){ location.href='dashboard.html'; }, 600);
+  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'جاري الدخول…';
+  DK_API.login(email, pass).then(function(r){
+    DK_API.setToken(r.token);
+    DK.toast('أهلًا بيك تاني 👋');
+    setTimeout(function(){ location.href = 'dashboard.html'; }, 500);
+  }).catch(function(err){
+    btn.disabled = false; btn.textContent = 'دخول';
+    DK.toast(err.message || 'بيانات الدخول غير صحيحة');
+  });
 });
 </script>
 

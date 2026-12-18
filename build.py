@@ -53,6 +53,7 @@ def head(title, desc, active="", bare=False):
 <link rel="icon" href="{FAVICON}">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script src="assets/js/app.js"></script>
+<script src="assets/js/api.js"></script>
 </head>
 <body>
 {chrome}
@@ -602,14 +603,19 @@ def page_register():
   document.getElementById('regForm').addEventListener('submit', function(e){
     e.preventDefault();
     if (!document.getElementById('rAgree').checked){ DK.toast('لازم توافق على سياسة الاستخدام'); return; }
-    var t = DK.themeById(picked);
-    d.store = { name: val('rStore'), slug: val('rSlug').toLowerCase(), email: val('rEmail'), phone: val('rPhone'),
-                category: val('rCat'), country: val('rCountry'), theme: picked, color: t.g[0], cod: true, createdAt: new Date().toISOString() };
-    d.pages = d.pages || [];
-    DK.save(d);
-    localStorage.setItem('dokkan.session', JSON.stringify({ email: val('rEmail'), at: Date.now() }));
-    DK.toast('متجرك اتطلق! بنوديك على لوحة التحكم');
-    setTimeout(function(){ location.href = 'dashboard.html'; }, 900);
+    var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'جاري إنشاء المتجر…';
+    DK_API.register(val('rEmail'), val('rPass'), val('rName')).then(function(r){
+      DK_API.setToken(r.token);
+      return DK_API.createStore({ name: val('rStore'), slug: val('rSlug').toLowerCase(), theme: picked, color: DK.themeById(picked).g[0], category: val('rCat'), country: val('rCountry') });
+    }).then(function(res){
+      localStorage.setItem('dokkan.storeId', res.store.id);
+      localStorage.setItem('dokkan.lastSlug', res.store.slug);
+      DK.toast('متجرك اتطلق! بنوديك على لوحة التحكم');
+      setTimeout(function(){ location.href = 'dashboard.html'; }, 800);
+    }).catch(function(err){
+      btn.disabled = false; btn.textContent = 'إطلاق المتجر 🚀';
+      DK.toast(err.message || 'حصل خطأ في التسجيل');
+    });
   });
 })();
 </script>
@@ -639,14 +645,20 @@ document.getElementById('loginForm').addEventListener('submit', function(e){
   var email = document.getElementById('lEmail').value.trim();
   var pass = document.getElementById('lPass').value;
   var ok = true;
-  if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)){ document.getElementById('lEmail').closest('.field').classList.add('invalid'); ok=false; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ document.getElementById('lEmail').closest('.field').classList.add('invalid'); ok=false; }
   else document.getElementById('lEmail').closest('.field').classList.remove('invalid');
   if(pass.length < 8){ document.getElementById('lPass').closest('.field').classList.add('invalid'); ok=false; }
   else document.getElementById('lPass').closest('.field').classList.remove('invalid');
   if(!ok) return;
-  localStorage.setItem('dokkan.session', JSON.stringify({email:email, at:Date.now()}));
-  DK.toast('أهلًا بيك تاني 👋');
-  setTimeout(function(){ location.href='dashboard.html'; }, 600);
+  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'جاري الدخول…';
+  DK_API.login(email, pass).then(function(r){
+    DK_API.setToken(r.token);
+    DK.toast('أهلًا بيك تاني 👋');
+    setTimeout(function(){ location.href = 'dashboard.html'; }, 500);
+  }).catch(function(err){
+    btn.disabled = false; btn.textContent = 'دخول';
+    DK.toast(err.message || 'بيانات الدخول غير صحيحة');
+  });
 });
 </script>
 """
@@ -656,8 +668,9 @@ document.getElementById('loginForm').addEventListener('submit', function(e){
 # ------------------------------------------------------------------ DASHBOARD
 def page_dashboard():
     items = [("overview", "📊", "نظرة عامة"), ("orders", "🧾", "الطلبات"), ("products", "📦", "المنتجات"),
-             ("customers", "👥", "العملاء"), ("carts", "🛒", "السلات المتروكة"), ("shipping", "🚚", "الشحن والدفع"),
-             ("coupons", "🎟️", "الكوبونات"), ("themes", "🎨", "الثيمات"), ("settings", "⚙️", "الإعدادات")]
+             ("customers", "👥", "العملاء"), ("addons", "🧩", "الإضافات"), ("catalog", "📥", "Easy Catalog"),
+             ("landing", "🖥️", "صفحات الهبوط"), ("upsells", "📈", "Upsell"), ("team", "👤", "المدراء"),
+             ("settings", "⚙️", "الإعدادات")]
     nav = "".join('<button data-view="%s"%s><span class="ico">%s</span>%s</button>' % (k, ' class="active"' if k == "overview" else "", i, t) for k, i, t in items)
     body = f"""
 <div class="app">
@@ -671,11 +684,11 @@ def page_dashboard():
     <div class="appbar">
       <div>
         <h1 id="viewTitle">نظرة عامة</h1>
-        <div class="small muted"><b data-store-name>متجر دكّان</b> · <span data-store-slug>mystore.dokkan.store</span></div>
+        <div class="small muted"><b id="storeNameTop">متجر دكّان</b> · <span id="storeSlugTop">store.dokkan.store</span></div>
       </div>
       <div class="spacer"></div>
       <span class="status s-new">طلبات جديدة: <b id="newBadge">0</b></span>
-      <a class="btn btn-primary btn-sm" href="store.html">معاينة المتجر</a>
+      <a class="btn btn-primary btn-sm" id="storeLink" href="store.html" target="_blank">معاينة المتجر</a>
     </div>
     <div id="view"></div>
   </main>
@@ -771,33 +784,19 @@ def page_store():
 # ------------------------------------------------------------------ PRODUCT
 def page_product():
     body = """
-<header class="shop-head">
-  <div class="wrap shop-nav">
-    <a class="brand" href="store.html"><span class="logo" id="shopLogo">د</span><span><span id="shopName">متجر دكّان</span><small id="shopSlug">mystore.dokkan.store</small></span></a>
-    <a class="btn btn-ghost btn-sm" href="store.html" style="margin-inline-start:auto">رجوع للمتجر</a>
-    <button class="cart-btn" id="openCart">🛒 السلة <span class="cart-count hide" id="cartCount">0</span></button>
+<section class="block" style="min-height:70vh;display:grid;place-items:center">
+  <div class="center">
+    <h1 style="font-size:24px">جاري تحويلك للمتجر…</h1>
+    <p class="muted small" style="margin:10px 0 18px">صفحات المنتجات بتتفتح جوه المتجر.</p>
+    <a class="btn btn-primary" href="store.html">افتح المتجر</a>
   </div>
-</header>
-<section class="block"><div class="wrap" id="productBox"></div></section>
-<div class="overlay" id="overlay"></div>
-<aside class="cart-drawer" id="cartDrawer">
-  <div style="display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid var(--line)">
-    <h3 style="font-size:17px">سلة المشتريات</h3>
-    <button class="btn btn-sm btn-ghost" id="closeCart" style="margin-inline-start:auto">✕</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-foot">
-    <div class="kv"><span>الإجمالي</span><b id="cartSubtotal">0</b></div>
-    <div class="kv"><span>الشحن</span><b id="cartShipping">0</b></div>
-    <div class="kv"><span><b>المطلوب</b></span><b id="cartTotal" style="color:var(--brand)">0</b></div>
-    <a class="btn btn-primary btn-block" href="store.html" style="margin-top:12px">إتمام الطلب من المتجر</a>
-  </div>
-</aside>
-<div class="modal" id="checkoutModal"><div class="modal-box"><h3>إتمام الطلب</h3><p class="muted small">افتح صفحة المتجر لإتمام الطلب.</p><a class="btn btn-primary" href="store.html">المتجر</a></div></div>
-<div class="modal" id="successBox"><div class="modal-box"></div></div>
-<script src="assets/js/store.js"></script>
+</section>
+<script>
+var q = new URLSearchParams(location.search);
+location.replace('store.html' + (q.get('store') ? '?store=' + encodeURIComponent(q.get('store')) : ''));
+</script>
 """
-    return head("منتج — دكّان", "تفاصيل المنتج في متجر دكّان.", "", bare=True) + body + "</body></html>"
+    return head("منتج — دكّان", "صفحة المنتج في متجر دكّان.", "", bare=True) + body + "</body></html>"
 
 
 # ------------------------------------------------------------------ AI BUILDER

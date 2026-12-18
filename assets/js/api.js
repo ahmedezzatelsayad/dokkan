@@ -2,7 +2,7 @@
    Set API_BASE once the worker is deployed; while it is empty the site runs in local demo mode. */
 (function () {
   'use strict';
-  var API_BASE = ''; // e.g. 'https://dokkan-api.<account>.workers.dev'
+  var API_BASE = 'https://dokkan-api.awn-chat-eg.workers.dev';
   var TOKEN_KEY = 'dokkan.token';
 
   function token() { return localStorage.getItem(TOKEN_KEY) || ''; }

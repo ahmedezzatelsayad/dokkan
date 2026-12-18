@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B3DF5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script src="assets/js/app.js"></script>
+<script src="assets/js/api.js"></script>
 </head>
 <body>
 <div class="topbar">إنشاء المتجر مجاني · <b>4 قروش</b> فقط عن كل طلب · جاهز في أقل من 10 دقائق</div>
@@ -124,14 +125,19 @@
   document.getElementById('regForm').addEventListener('submit', function(e){
     e.preventDefault();
     if (!document.getElementById('rAgree').checked){ DK.toast('لازم توافق على سياسة الاستخدام'); return; }
-    var t = DK.themeById(picked);
-    d.store = { name: val('rStore'), slug: val('rSlug').toLowerCase(), email: val('rEmail'), phone: val('rPhone'),
-                category: val('rCat'), country: val('rCountry'), theme: picked, color: t.g[0], cod: true, createdAt: new Date().toISOString() };
-    d.pages = d.pages || [];
-    DK.save(d);
-    localStorage.setItem('dokkan.session', JSON.stringify({ email: val('rEmail'), at: Date.now() }));
-    DK.toast('متجرك اتطلق! بنوديك على لوحة التحكم');
-    setTimeout(function(){ location.href = 'dashboard.html'; }, 900);
+    var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'جاري إنشاء المتجر…';
+    DK_API.register(val('rEmail'), val('rPass'), val('rName')).then(function(r){
+      DK_API.setToken(r.token);
+      return DK_API.createStore({ name: val('rStore'), slug: val('rSlug').toLowerCase(), theme: picked, color: DK.themeById(picked).g[0], category: val('rCat'), country: val('rCountry') });
+    }).then(function(res){
+      localStorage.setItem('dokkan.storeId', res.store.id);
+      localStorage.setItem('dokkan.lastSlug', res.store.slug);
+      DK.toast('متجرك اتطلق! بنوديك على لوحة التحكم');
+      setTimeout(function(){ location.href = 'dashboard.html'; }, 800);
+    }).catch(function(err){
+      btn.disabled = false; btn.textContent = 'إطلاق المتجر 🚀';
+      DK.toast(err.message || 'حصل خطأ في التسجيل');
+    });
   });
 })();
 </script>

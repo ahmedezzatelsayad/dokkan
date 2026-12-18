@@ -4,41 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منتج — دكّان</title>
-<meta name="description" content="تفاصيل المنتج في متجر دكّان.">
+<meta name="description" content="صفحة المنتج في متجر دكّان.">
 <meta property="og:title" content="منتج — دكّان">
-<meta property="og:description" content="تفاصيل المنتج في متجر دكّان.">
+<meta property="og:description" content="صفحة المنتج في متجر دكّان.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#5B3DF5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B3DF5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script src="assets/js/app.js"></script>
+<script src="assets/js/api.js"></script>
 </head>
 <body>
 
 
-<header class="shop-head">
-  <div class="wrap shop-nav">
-    <a class="brand" href="store.html"><span class="logo" id="shopLogo">د</span><span><span id="shopName">متجر دكّان</span><small id="shopSlug">mystore.dokkan.store</small></span></a>
-    <a class="btn btn-ghost btn-sm" href="store.html" style="margin-inline-start:auto">رجوع للمتجر</a>
-    <button class="cart-btn" id="openCart">🛒 السلة <span class="cart-count hide" id="cartCount">0</span></button>
+<section class="block" style="min-height:70vh;display:grid;place-items:center">
+  <div class="center">
+    <h1 style="font-size:24px">جاري تحويلك للمتجر…</h1>
+    <p class="muted small" style="margin:10px 0 18px">صفحات المنتجات بتتفتح جوه المتجر.</p>
+    <a class="btn btn-primary" href="store.html">افتح المتجر</a>
   </div>
-</header>
-<section class="block"><div class="wrap" id="productBox"></div></section>
-<div class="overlay" id="overlay"></div>
-<aside class="cart-drawer" id="cartDrawer">
-  <div style="display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid var(--line)">
-    <h3 style="font-size:17px">سلة المشتريات</h3>
-    <button class="btn btn-sm btn-ghost" id="closeCart" style="margin-inline-start:auto">✕</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-foot">
-    <div class="kv"><span>الإجمالي</span><b id="cartSubtotal">0</b></div>
-    <div class="kv"><span>الشحن</span><b id="cartShipping">0</b></div>
-    <div class="kv"><span><b>المطلوب</b></span><b id="cartTotal" style="color:var(--brand)">0</b></div>
-    <a class="btn btn-primary btn-block" href="store.html" style="margin-top:12px">إتمام الطلب من المتجر</a>
-  </div>
-</aside>
-<div class="modal" id="checkoutModal"><div class="modal-box"><h3>إتمام الطلب</h3><p class="muted small">افتح صفحة المتجر لإتمام الطلب.</p><a class="btn btn-primary" href="store.html">المتجر</a></div></div>
-<div class="modal" id="successBox"><div class="modal-box"></div></div>
-<script src="assets/js/store.js"></script>
+</section>
+<script>
+var q = new URLSearchParams(location.search);
+location.replace('store.html' + (q.get('store') ? '?store=' + encodeURIComponent(q.get('store')) : ''));
+</script>
 </body></html>
