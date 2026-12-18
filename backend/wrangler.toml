@@ -1,0 +1,11 @@
+name = "dokkan-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dokkan-db"
+database_id = "PLACEHOLDER"
+
+[vars]
+JWT_SECRET = "change-me-in-production"
