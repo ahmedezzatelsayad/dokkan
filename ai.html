@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دكّان AI — مولّد صفحات الهبوط</title>
+<meta name="description" content="اكتب بيانات المنتج وولّد صفحة هبوط كاملة في ثواني.">
+<meta property="og:title" content="دكّان AI — مولّد صفحات الهبوط">
+<meta property="og:description" content="اكتب بيانات المنتج وولّد صفحة هبوط كاملة في ثواني.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5B3DF5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B3DF5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="topbar">إنشاء المتجر مجاني · <b>4 قروش</b> فقط عن كل طلب · جاهز في أقل من 10 دقائق</div>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="logo">د</span><span>دكّان<small>منصة المتاجر الإلكترونية</small></span></a>
+    <nav class="links"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="themes.html">الثيمات</a><a href="ai.html" class="active">دكّان AI</a><a href="academy.html">الأكاديمية</a><a href="blog.html">المدونة</a></nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="login.html">تسجيل الدخول</a>
+      <a class="btn btn-primary btn-sm" href="register.html">ابدأ متجرك مجانًا</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="themes.html">الثيمات</a><a href="ai.html" class="active">دكّان AI</a><a href="academy.html">الأكاديمية</a><a href="blog.html">المدونة</a><a href="login.html">تسجيل الدخول</a><a href="register.html">ابدأ متجرك مجانًا</a></div>
+</header>
+
+<section class="page-head"><div class="wrap center">
+  <span class="pill">دكّان AI</span>
+  <h1 style="margin-top:12px">صمّم صفحة هبوط احترافية في ثواني</h1>
+  <p class="muted">اكتب اسم المنتج ووصفه، والمنصة تبني لك صفحة بيع كاملة: عنوان، مميزات، سعر، وأزرار شراء — جاهزة للنشر على متجرك.</p>
+</div></section>
+
+<section class="block"><div class="wrap grid-2" style="align-items:start">
+  <div class="panel" style="margin:0">
+    <div class="panel-head"><h3>بيانات المنتج</h3></div>
+    <div class="panel-body">
+      <div class="field"><label>اسم المنتج</label><input id="aiName" value="ساعة ذكية Smart Watch Pro"></div>
+      <div class="field"><label>وصف قصير</label><textarea id="aiDesc" rows="3">شاشة AMOLED، مقاومة للماء، بطارية 7 أيام، ومكالمات بلوتوث — كل ده بسعر أقل من نص سعر البراندات.</textarea></div>
+      <div class="grid-2">
+        <div class="field"><label>السعر</label><input id="aiPrice" type="number" value="1450"></div>
+        <div class="field"><label>السعر قبل الخصم</label><input id="aiOld" type="number" value="1900"></div>
+      </div>
+      <div class="field"><label>الجمهور المستهدف</label><select id="aiAudience"><option>شباب مهتم بالتكنولوجيا</option><option>أمهات بتشتري مستلزمات البيت</option><option>رياضيين ولاعبي جيم</option><option>موظفين وعملاء الشركات</option></select></div>
+      <button class="btn btn-primary btn-block" id="aiGen">✨ ولّد الصفحة</button>
+      <p class="small muted" style="margin-top:10px">المولّد بيشتغل داخل المتصفح بقوالب جاهزة — مفيش سيرفر ومفيش مفاتيح API.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;place-items:center">
+    <div class="phone-frame"><div class="scr" id="aiPreview">
+      <div class="ai-out"><h3>صفحتك هتظهر هنا</h3><p>اكتب بيانات المنتج واضغط «ولّد الصفحة».</p></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="block soft"><div class="wrap">
+  <div class="sec-head"><h2>صفحاتك المولّدة</h2><p>كل صفحة بتتحفظ في متجرك وتظهر في لوحة التحكم.</p></div>
+  <div class="ai-list" id="aiList"></div>
+</div></section>
+
+<script>
+(function(){
+  var d = DK.load();
+  var name = document.getElementById('aiName'), desc = document.getElementById('aiDesc');
+  var price = document.getElementById('aiPrice'), old = document.getElementById('aiOld'), aud = document.getElementById('aiAudience');
+  var preview = document.getElementById('aiPreview');
+
+  function build(){
+    var n = name.value.trim() || 'منتجك';
+    var p = Number(price.value) || 0, o = Number(old.value) || 0;
+    var off = o > p ? Math.round((1 - p/o) * 100) : 0;
+    var benefits = [
+      'شحن سريع لكل محافظات مصر',
+      'الدفع عند الاستلام — تستلم وتدفع',
+      'استبدال خلال 14 يوم',
+      'دعم على واتساب طول اليوم'
+    ];
+    return '<div class="ai-out"><span style="background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px;font-size:11px">عرض محدود</span>' +
+      '<h3 style="margin-top:10px">'+DK.esc(n)+'</h3>' +
+      '<p>'+DK.esc(desc.value.trim().slice(0,120))+'</p>' +
+      '<div style="margin-top:14px;font-size:26px;font-weight:700">'+DK.money(p)+(off?' <s style="font-size:14px;opacity:.7;font-weight:400">'+DK.money(o)+'</s>':'')+'</div>' +
+      (off?'<div style="font-size:12px;margin-top:4px">وفّر '+off+'% لفترة محدودة</div>':'') +
+      '</div>' +
+      '<div style="padding:16px">' +
+      '<h4 style="font-size:15px;margin-bottom:10px">ليه '+DK.esc(n)+'؟</h4>' +
+      benefits.map(function(b){ return '<div style="display:flex;gap:8px;padding:7px 0;font-size:13px"><span style="color:#12B981;font-weight:700">✓</span><span>'+b+'</span></div>'; }).join('') +
+      '<div style="background:#F6F7FB;border-radius:12px;padding:12px;margin-top:12px;font-size:12.5px;color:#5A6079">'+DK.esc(aud.value)+' — '+DK.esc(desc.value.trim().slice(0,90))+'</div>' +
+      '<button class="btn btn-primary btn-block" style="margin-top:14px">اطلب الآن · الدفع عند الاستلام</button>' +
+      '<p style="font-size:11px;color:#5A6079;text-align:center;margin-top:8px">ضمان استبدال 14 يوم · شحن 2-4 أيام</p>' +
+      '</div>';
+  }
+  function renderList(){
+    var list = document.getElementById('aiList');
+    if (!d.pages || !d.pages.length){ list.innerHTML = '<div class="empty">لسه مفيش صفحات مولّدة. جرّب المولّد فوق.</div>'; return; }
+    list.innerHTML = d.pages.map(function(pg){
+      return '<div class="ai-item"><div class="mini">📄</div><div style="flex:1"><b>'+DK.esc(pg.title)+'</b><div class="small muted">'+DK.esc(pg.sub)+' · '+DK.money(pg.price)+' · '+DK.fmtDate(pg.createdAt)+'</div></div><span class="status s-done">منشورة</span></div>';
+    }).join('');
+  }
+  document.getElementById('aiGen').addEventListener('click', function(){
+    preview.innerHTML = build();
+    d.pages = d.pages || [];
+    d.pages.unshift({ id: 'pg'+Date.now(), title: name.value.trim() || 'منتج', sub: aud.value, price: Number(price.value)||0, createdAt: new Date().toISOString() });
+    DK.save(d); renderList(); DK.toast('الصفحة اتولدت واتحفظت في متجرك');
+  });
+  renderList();
+})();
+</script>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html"><span class="logo">د</span><span>دكّان<small>منصة المتاجر الإلكترونية</small></span></a>
+        <p class="small" style="margin-top:14px;max-width:320px">المنصة رقم 1 للتجارة الإلكترونية في مصر: متجرك وطلباتك وشحناتك ومدفوعاتك في مكان واحد.</p>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="pricing.html">الأسعار</a>
+        <a href="themes.html">الثيمات</a>
+        <a href="ai.html">دكّان AI</a>
+      </div>
+      <div>
+        <h4>تعلّم</h4>
+        <a href="academy.html">الأكاديمية</a>
+        <a href="blog.html">المدونة</a>
+        <a href="post.html?slug=start-free">كيف تبدأ متجرك مجانًا؟</a>
+        <a href="post.html?slug=shipping">ربط شركات الشحن</a>
+      </div>
+      <div>
+        <h4>عن دكّان</h4>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">اتصل بنا</a>
+        <a href="terms.html">سياسة الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 دكّان — كل الحقوق محفوظة.</span>
+      <span>نسخة تجريبية كاملة الوظائف · البيانات محفوظة على جهازك فقط</span>
+    </div>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

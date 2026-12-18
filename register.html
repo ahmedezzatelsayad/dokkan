@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنشاء متجر — دكّان</title>
+<meta name="description" content="سجّل متجرك على دكّان في 4 خطوات: بيانات الحساب، هوية المتجر، الثيم، الإطلاق.">
+<meta property="og:title" content="إنشاء متجر — دكّان">
+<meta property="og:description" content="سجّل متجرك على دكّان في 4 خطوات: بيانات الحساب، هوية المتجر، الثيم، الإطلاق.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5B3DF5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B3DF5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="topbar">إنشاء المتجر مجاني · <b>4 قروش</b> فقط عن كل طلب · جاهز في أقل من 10 دقائق</div>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="logo">د</span><span>دكّان<small>منصة المتاجر الإلكترونية</small></span></a>
+    <nav class="links"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="themes.html">الثيمات</a><a href="ai.html">دكّان AI</a><a href="academy.html">الأكاديمية</a><a href="blog.html">المدونة</a></nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="login.html">تسجيل الدخول</a>
+      <a class="btn btn-primary btn-sm" href="register.html">ابدأ متجرك مجانًا</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="themes.html">الثيمات</a><a href="ai.html">دكّان AI</a><a href="academy.html">الأكاديمية</a><a href="blog.html">المدونة</a><a href="login.html">تسجيل الدخول</a><a href="register.html">ابدأ متجرك مجانًا</a></div>
+</header>
+
+<section class="auth-wrap">
+  <div class="auth-card" style="max-width:640px">
+    <h1>سجّل متجرك مع دكّان</h1>
+    <p class="muted small">حوّل فكرتك إلى واقع ملموس اليوم. انضم إلى آلاف التجار الذين بدأوا رحلتهم معنا.</p>
+    <div class="wizard-steps"><div class="on"></div><div></div><div></div><div></div></div>
+
+    <form id="regForm" novalidate>
+      <div class="step-pane on" data-step="1">
+        <h3 style="font-size:17px;margin-bottom:14px">بيانات الحساب</h3>
+        <div class="field"><label>الاسم بالكامل</label><input id="rName" placeholder="أحمد الصياد"><div class="err">اكتب اسمك (3 حروف على الأقل)</div></div>
+        <div class="field"><label>البريد الإلكتروني</label><input id="rEmail" type="email" placeholder="you@example.com" dir="ltr"><div class="err">بريد إلكتروني غير صحيح</div></div>
+        <div class="field"><label>رقم الموبايل</label><input id="rPhone" placeholder="01xxxxxxxxx" dir="ltr"><div class="err">رقم مصري من 11 رقم يبدأ بـ 01</div></div>
+        <div class="field"><label>كلمة المرور</label><input id="rPass" type="password" placeholder="8 حروف على الأقل"><div class="err">كلمة المرور 8 حروف على الأقل</div></div>
+        <button type="button" class="btn btn-primary btn-block" data-next="1">التالي</button>
+      </div>
+
+      <div class="step-pane" data-step="2">
+        <h3 style="font-size:17px;margin-bottom:14px">هوية المتجر</h3>
+        <div class="field"><label>اسم المتجر</label><input id="rStore" placeholder="متجر أحمد"><div class="err">اكتب اسم المتجر</div></div>
+        <div class="field"><label>رابط المتجر</label>
+          <div class="input-group"><span class="pre">.dokkan.store</span><input id="rSlug" placeholder="ahmed-store" dir="ltr"></div>
+          <div class="hint">يتكوّن من حروف إنجليزية وأرقام وشرطات فقط.</div><div class="err">اكتب رابطًا صحيحًا بالإنجليزي</div>
+        </div>
+        <div class="field"><label>فئة النشاط</label><select id="rCat"><option>متجر عام</option><option>الإلكترونيات</option><option>ملابس وأزياء</option><option>مستحضرات تجميل</option><option>الصحة واللياقة</option><option>المنزل والمطبخ</option><option>عطور</option><option>أخرى</option></select></div>
+        <div class="field"><label>الدولة</label><select id="rCountry"><option>مصر</option><option>المغرب</option><option>الجزائر</option><option>السعودية</option><option>الكويت</option></select></div>
+        <div style="display:flex;gap:10px"><button type="button" class="btn btn-ghost" data-prev="2">رجوع</button><button type="button" class="btn btn-primary" style="flex:1" data-next="2">التالي</button></div>
+      </div>
+
+      <div class="step-pane" data-step="3">
+        <h3 style="font-size:17px;margin-bottom:6px">استكشف الثيمات</h3>
+        <p class="muted small" style="margin-bottom:14px">اختر شكل متجرك — تقدر تغيّره في أي وقت من لوحة التحكم.</p>
+        <div class="theme-grid" id="regThemes" style="grid-template-columns:repeat(3,1fr)"></div>
+        <div style="display:flex;gap:10px;margin-top:16px"><button type="button" class="btn btn-ghost" data-prev="3">رجوع</button><button type="button" class="btn btn-primary" style="flex:1" data-next="3">التالي</button></div>
+      </div>
+
+      <div class="step-pane" data-step="4">
+        <h3 style="font-size:17px;margin-bottom:14px">إطلاق المتجر</h3>
+        <div class="summary" id="regSummary"></div>
+        <label class="small" style="display:flex;gap:8px;margin:16px 0"><input type="checkbox" id="rAgree" checked> أوافق على سياسة الاستخدام وسياسة الخصوصية.</label>
+        <div style="display:flex;gap:10px"><button type="button" class="btn btn-ghost" data-prev="4">رجوع</button><button type="submit" class="btn btn-primary" style="flex:1">إطلاق المتجر 🚀</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+<script>
+(function(){
+  var d = DK.load();
+  var step = 1;
+  var picked = d.store.theme;
+  var grid = document.getElementById('regThemes');
+  grid.innerHTML = DK.THEMES.slice(0, 12).map(function(t){
+    return '<div class="theme" data-pick="'+t.id+'" style="cursor:pointer"><div class="shot" style="height:96px;background:linear-gradient(135deg,'+t.g[0]+','+t.g[1]+')"><span style="font-size:11px">'+t.emoji+'</span></div><div class="meta" style="padding:8px 10px"><b style="font-size:12px">'+t.name+'</b></div></div>';
+  }).join('');
+  function paintPick(){ grid.querySelectorAll('[data-pick]').forEach(function(el){ el.style.outline = el.getAttribute('data-pick')===picked ? '3px solid var(--brand)' : 'none'; }); }
+  paintPick();
+  grid.addEventListener('click', function(e){ var t=e.target.closest('[data-pick]'); if(t){ picked=t.getAttribute('data-pick'); paintPick(); } });
+
+  function show(n){
+    step = n;
+    document.querySelectorAll('.step-pane').forEach(function(p){ p.classList.toggle('on', Number(p.getAttribute('data-step'))===n); });
+    document.querySelectorAll('.wizard-steps div').forEach(function(b,i){ b.classList.toggle('on', i < n); });
+    if (n === 4) summary();
+  }
+  function val(id){ return (document.getElementById(id).value||'').trim(); }
+  function bad(id, isBad){ document.getElementById(id).closest('.field').classList.toggle('invalid', isBad); return !isBad; }
+
+  function validate(n){
+    var ok = true;
+    if (n === 1){
+      ok = bad('rName', val('rName').length < 3) && ok;
+      ok = bad('rEmail', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('rEmail'))) && ok;
+      ok = bad('rPhone', !/^01[0-9]{9}$/.test(val('rPhone').replace(/\s|-/g,''))) && ok;
+      ok = bad('rPass', val('rPass').length < 8) && ok;
+    }
+    if (n === 2){
+      ok = bad('rStore', val('rStore').length < 2) && ok;
+      ok = bad('rSlug', !/^[a-z0-9-]{3,}$/.test(val('rSlug').toLowerCase())) && ok;
+    }
+    return ok;
+  }
+  function summary(){
+    document.getElementById('regSummary').innerHTML =
+      '<div class="row"><span>الاسم</span><b>'+DK.esc(val('rName'))+'</b></div>' +
+      '<div class="row"><span>البريد</span><b>'+DK.esc(val('rEmail'))+'</b></div>' +
+      '<div class="row"><span>المتجر</span><b>'+DK.esc(val('rStore'))+'</b></div>' +
+      '<div class="row"><span>الرابط</span><b dir="ltr">'+DK.esc(val('rSlug').toLowerCase())+'.dokkan.store</b></div>' +
+      '<div class="row"><span>الفئة</span><b>'+DK.esc(val('rCat'))+'</b></div>' +
+      '<div class="row"><span>الثيم</span><b>'+DK.themeById(picked).name+'</b></div>' +
+      '<div class="row"><span>الباقة</span><b>مجاني · 4 قروش لكل طلب</b></div>';
+  }
+  document.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click', function(){ var n=Number(b.getAttribute('data-next')); if(validate(n)) show(n+1); else DK.toast('راجع الحقول المطلوبة'); }); });
+  document.querySelectorAll('[data-prev]').forEach(function(b){ b.addEventListener('click', function(){ show(Number(b.getAttribute('data-prev'))-1); }); });
+
+  document.getElementById('regForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!document.getElementById('rAgree').checked){ DK.toast('لازم توافق على سياسة الاستخدام'); return; }
+    var t = DK.themeById(picked);
+    d.store = { name: val('rStore'), slug: val('rSlug').toLowerCase(), email: val('rEmail'), phone: val('rPhone'),
+                category: val('rCat'), country: val('rCountry'), theme: picked, color: t.g[0], cod: true, createdAt: new Date().toISOString() };
+    d.pages = d.pages || [];
+    DK.save(d);
+    localStorage.setItem('dokkan.session', JSON.stringify({ email: val('rEmail'), at: Date.now() }));
+    DK.toast('متجرك اتطلق! بنوديك على لوحة التحكم');
+    setTimeout(function(){ location.href = 'dashboard.html'; }, 900);
+  });
+})();
+</script>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html"><span class="logo">د</span><span>دكّان<small>منصة المتاجر الإلكترونية</small></span></a>
+        <p class="small" style="margin-top:14px;max-width:320px">المنصة رقم 1 للتجارة الإلكترونية في مصر: متجرك وطلباتك وشحناتك ومدفوعاتك في مكان واحد.</p>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="pricing.html">الأسعار</a>
+        <a href="themes.html">الثيمات</a>
+        <a href="ai.html">دكّان AI</a>
+      </div>
+      <div>
+        <h4>تعلّم</h4>
+        <a href="academy.html">الأكاديمية</a>
+        <a href="blog.html">المدونة</a>
+        <a href="post.html?slug=start-free">كيف تبدأ متجرك مجانًا؟</a>
+        <a href="post.html?slug=shipping">ربط شركات الشحن</a>
+      </div>
+      <div>
+        <h4>عن دكّان</h4>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">اتصل بنا</a>
+        <a href="terms.html">سياسة الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 دكّان — كل الحقوق محفوظة.</span>
+      <span>نسخة تجريبية كاملة الوظائف · البيانات محفوظة على جهازك فقط</span>
+    </div>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

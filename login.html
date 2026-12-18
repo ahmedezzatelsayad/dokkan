@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول — دكّان</title>
+<meta name="description" content="ادخل على لوحة تحكم متجرك في دكّان.">
+<meta property="og:title" content="تسجيل الدخول — دكّان">
+<meta property="og:description" content="ادخل على لوحة تحكم متجرك في دكّان.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5B3DF5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B3DF5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="topbar">إنشاء المتجر مجاني · <b>4 قروش</b> فقط عن كل طلب · جاهز في أقل من 10 دقائق</div>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="logo">د</span><span>دكّان<small>منصة المتاجر الإلكترونية</small></span></a>
+    <nav class="links"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="themes.html">الثيمات</a><a href="ai.html">دكّان AI</a><a href="academy.html">الأكاديمية</a><a href="blog.html">المدونة</a></nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="login.html">تسجيل الدخول</a>
+      <a class="btn btn-primary btn-sm" href="register.html">ابدأ متجرك مجانًا</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="themes.html">الثيمات</a><a href="ai.html">دكّان AI</a><a href="academy.html">الأكاديمية</a><a href="blog.html">المدونة</a><a href="login.html">تسجيل الدخول</a><a href="register.html">ابدأ متجرك مجانًا</a></div>
+</header>
+
+<section class="auth-wrap">
+  <div class="auth-card" style="max-width:440px">
+    <h1>تسجيل الدخول</h1>
+    <p class="muted small" style="margin-bottom:20px">ادخل على لوحة تحكم متجرك.</p>
+    <form id="loginForm" novalidate>
+      <div class="field"><label>البريد الإلكتروني</label><input id="lEmail" type="email" placeholder="you@example.com" dir="ltr" value="ahmedezzatelsayad@gmail.com"><div class="err">بريد إلكتروني غير صحيح</div></div>
+      <div class="field"><label>كلمة المرور</label><input id="lPass" type="password" placeholder="••••••••" value="dokkan1234"><div class="err">اكتب كلمة المرور (8 حروف على الأقل)</div></div>
+      <button class="btn btn-primary btn-block" type="submit">دخول</button>
+      <p class="small muted center" style="margin-top:14px">مفيش حساب؟ <a href="register.html" style="color:var(--brand);font-weight:600">أنشئ متجرك مجانًا</a></p>
+      <div class="summary" style="margin-top:18px"><div class="row"><span>نسخة تجريبية</span><b>أي بريد + أي كلمة مرور 8 حروف</b></div></div>
+    </form>
+  </div>
+</section>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = document.getElementById('lEmail').value.trim();
+  var pass = document.getElementById('lPass').value;
+  var ok = true;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ document.getElementById('lEmail').closest('.field').classList.add('invalid'); ok=false; }
+  else document.getElementById('lEmail').closest('.field').classList.remove('invalid');
+  if(pass.length < 8){ document.getElementById('lPass').closest('.field').classList.add('invalid'); ok=false; }
+  else document.getElementById('lPass').closest('.field').classList.remove('invalid');
+  if(!ok) return;
+  localStorage.setItem('dokkan.session', JSON.stringify({email:email, at:Date.now()}));
+  DK.toast('أهلًا بيك تاني 👋');
+  setTimeout(function(){ location.href='dashboard.html'; }, 600);
+});
+</script>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html"><span class="logo">د</span><span>دكّان<small>منصة المتاجر الإلكترونية</small></span></a>
+        <p class="small" style="margin-top:14px;max-width:320px">المنصة رقم 1 للتجارة الإلكترونية في مصر: متجرك وطلباتك وشحناتك ومدفوعاتك في مكان واحد.</p>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="pricing.html">الأسعار</a>
+        <a href="themes.html">الثيمات</a>
+        <a href="ai.html">دكّان AI</a>
+      </div>
+      <div>
+        <h4>تعلّم</h4>
+        <a href="academy.html">الأكاديمية</a>
+        <a href="blog.html">المدونة</a>
+        <a href="post.html?slug=start-free">كيف تبدأ متجرك مجانًا؟</a>
+        <a href="post.html?slug=shipping">ربط شركات الشحن</a>
+      </div>
+      <div>
+        <h4>عن دكّان</h4>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">اتصل بنا</a>
+        <a href="terms.html">سياسة الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 دكّان — كل الحقوق محفوظة.</span>
+      <span>نسخة تجريبية كاملة الوظائف · البيانات محفوظة على جهازك فقط</span>
+    </div>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

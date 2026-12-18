@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتصل بنا — دكّان</title>
+<meta name="description" content="تواصل مع فريق دعم دكّان على مدار الساعة.">
+<meta property="og:title" content="اتصل بنا — دكّان">
+<meta property="og:description" content="تواصل مع فريق دعم دكّان على مدار الساعة.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5B3DF5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B3DF5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%D8%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="topbar">إنشاء المتجر مجاني · <b>4 قروش</b> فقط عن كل طلب · جاهز في أقل من 10 دقائق</div>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="logo">د</span><span>دكّان<small>منصة المتاجر الإلكترونية</small></span></a>
+    <nav class="links"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="themes.html">الثيمات</a><a href="ai.html">دكّان AI</a><a href="academy.html">الأكاديمية</a><a href="blog.html">المدونة</a></nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="login.html">تسجيل الدخول</a>
+      <a class="btn btn-primary btn-sm" href="register.html">ابدأ متجرك مجانًا</a>
+      <button class="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="themes.html">الثيمات</a><a href="ai.html">دكّان AI</a><a href="academy.html">الأكاديمية</a><a href="blog.html">المدونة</a><a href="login.html">تسجيل الدخول</a><a href="register.html">ابدأ متجرك مجانًا</a></div>
+</header>
+
+<section class="page-head"><div class="wrap"><h1>اتصل بنا</h1><p class="muted">فريق الدعم متاح 24/7 بالعربي والإنجليزي.</p></div></section>
+<section class="block"><div class="wrap grid-2" style="align-items:start">
+  <div class="panel" style="margin:0"><div class="panel-head"><h3>ابعتلنا رسالة</h3></div><div class="panel-body">
+    <form id="contactForm" novalidate>
+      <div class="field"><label>الاسم</label><input id="cName" placeholder="اسمك"><div class="err">اكتب اسمك</div></div>
+      <div class="field"><label>البريد الإلكتروني</label><input id="cEmail" type="email" placeholder="you@example.com" dir="ltr"><div class="err">بريد غير صحيح</div></div>
+      <div class="field"><label>الموضوع</label><select id="cTopic"><option>مشكلة تقنية</option><option>استفسار عن الأسعار</option><option>دعم تسويقي</option><option>اقتراح تطوير</option></select></div>
+      <div class="field"><label>الرسالة</label><textarea id="cMsg" rows="4" placeholder="اكتب تفاصيل طلبك"></textarea><div class="err">اكتب رسالتك (10 حروف على الأقل)</div></div>
+      <button class="btn btn-primary btn-block" type="submit">إرسال</button>
+    </form>
+    <div id="cDone" class="hide summary" style="margin-top:14px"></div>
+  </div></div>
+  <div>
+    <div class="card"><div class="icon">💬</div><h3>دردشة حية</h3><p>من 9 صباحًا لـ 12 بالليل، كل يوم.</p></div>
+    <div class="card" style="margin-top:14px"><div class="icon green">📞</div><h3>هاتف</h3><p>01000000000 — دعم فني وتجاري.</p></div>
+    <div class="card" style="margin-top:14px"><div class="icon amber">✉️</div><h3>بريد</h3><p dir="ltr">support@dokkan.store</p></div>
+    <div class="card" style="margin-top:14px"><div class="icon">📍</div><h3>المقر</h3><p>القاهرة، مصر.</p></div>
+  </div>
+</div></section>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ok = true;
+  function chk(id, bad){ var el=document.getElementById(id); el.closest('.field').classList.toggle('invalid', bad); if(bad) ok=false; }
+  chk('cName', document.getElementById('cName').value.trim().length < 2);
+  chk('cEmail', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('cEmail').value.trim()));
+  chk('cMsg', document.getElementById('cMsg').value.trim().length < 10);
+  if(!ok){ DK.toast('راجع الحقول'); return; }
+  var box = document.getElementById('cDone');
+  box.classList.remove('hide');
+  box.innerHTML = '<div class="row"><span>تم إرسال رسالتك</span><b>رقم التذكرة #' + (1000 + Math.floor(Math.random()*900)) + '</b></div><div class="row"><span>الرد المتوقع</span><b>خلال 24 ساعة</b></div>';
+  document.getElementById('contactForm').reset();
+  DK.toast('وصلتنا رسالتك ✅');
+});
+</script>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html"><span class="logo">د</span><span>دكّان<small>منصة المتاجر الإلكترونية</small></span></a>
+        <p class="small" style="margin-top:14px;max-width:320px">المنصة رقم 1 للتجارة الإلكترونية في مصر: متجرك وطلباتك وشحناتك ومدفوعاتك في مكان واحد.</p>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="pricing.html">الأسعار</a>
+        <a href="themes.html">الثيمات</a>
+        <a href="ai.html">دكّان AI</a>
+      </div>
+      <div>
+        <h4>تعلّم</h4>
+        <a href="academy.html">الأكاديمية</a>
+        <a href="blog.html">المدونة</a>
+        <a href="post.html?slug=start-free">كيف تبدأ متجرك مجانًا؟</a>
+        <a href="post.html?slug=shipping">ربط شركات الشحن</a>
+      </div>
+      <div>
+        <h4>عن دكّان</h4>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">اتصل بنا</a>
+        <a href="terms.html">سياسة الاستخدام</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 دكّان — كل الحقوق محفوظة.</span>
+      <span>نسخة تجريبية كاملة الوظائف · البيانات محفوظة على جهازك فقط</span>
+    </div>
+  </div>
+</footer>
+<div id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
