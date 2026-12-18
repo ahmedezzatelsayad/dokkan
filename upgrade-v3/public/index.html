@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دكّان | متجرك مجانًا من وكالة أحمد الصياد</title>
+<meta name="description" content="افتح متجرك مجانًا، وفعّل استقبال الطلبات سنة كاملة بـ250 جنيه أو 5 دولار بدون عمولة على الطلب.">
+<style>
+:root{--ink:#10131a;--muted:#667085;--brand:#5b3df5;--brand2:#00a878;--bg:#f6f7fb;--card:#fff;--line:#e5e7f0;--warn:#fff4e5;--ok:#e9f9f2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--brand)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.logo{font-weight:900;font-size:28px}.logo span{color:var(--brand)}.pill{background:var(--ok);color:#087a55;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px}
+.hero{background:linear-gradient(135deg,#17112e,#5b3df5 58%,#00a878);color:#fff;border-radius:28px;padding:34px 22px;box-shadow:0 20px 50px #5b3df533}
+.hero h1{font-size:clamp(34px,8vw,64px);line-height:1.08;margin:8px 0}.hero p{font-size:18px;line-height:1.8;max-width:760px}
+.price{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.price div{background:#ffffff1c;border:1px solid #ffffff33;border-radius:16px;padding:14px 16px}.price b{font-size:26px;display:block}
+.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:900;background:var(--brand);color:#fff}.btn.alt{background:#fff;color:var(--ink)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.green{background:var(--brand2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h3{margin-top:0}.muted{color:var(--muted);line-height:1.7}.warn{background:var(--warn);border-color:#ffd9a8}
+form{display:grid;gap:10px}label{font-weight:800;font-size:14px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.tabs{display:flex;gap:8px;overflow:auto;padding:6px 0}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:900}.tabs button.on{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.kpi b{font-size:28px;display:block}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}.scroll{overflow:auto;border:1px solid var(--line);border-radius:16px}
+.prod{font-size:44px}.hidden{display:none!important}.toast{position:fixed;inset-inline:16px;bottom:16px;background:var(--ink);color:#fff;padding:14px 16px;border-radius:14px;z-index:9;box-shadow:0 12px 35px #0004}
+code{direction:ltr;display:inline-block;background:#eef0ff;padding:2px 7px;border-radius:7px;word-break:break-all}
+@media(max-width:640px){.wrap{padding:12px}.hero{padding:26px 17px;border-radius:22px}.top{align-items:flex-start}.pill{font-size:12px}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><div class="logo">دكّان<span>.</span></div><div class="pill">خدمة فورية من وكالة أحمد الصياد</div></header>
+<section class="hero">
+<div>للمعلنين والتجار الصغيرين وأصحاب صفحات فيسبوك</div>
+<h1>افتح متجرك مجانًا.<br>واستقبل طلبات سنة كاملة بـ250 جنيه بس.</h1>
+<p>المتجر واللوحة والمنتجات مجانًا. لا يستقبل المتجر أي طلب قبل التفعيل، وبعد دفع 250 جنيه أو 5 دولار تستقبل الطلبات لمدة سنة بدون عمولة على الطلب، مهما زاد العدد.</p>
+<div class="price"><div><b>0 جنيه</b>فتح المتجر</div><div><b>250 جنيه / $5</b>تفعيل الطلبات سنة</div><div><b>0%</b>عمولة على الطلب</div></div>
+<button class="btn alt" onclick="document.getElementById('start').scrollIntoView({behavior:'smooth'})">افتح متجرك الآن</button>
+</section>
+<section class="grid">
+<article class="card"><h3>📣 مربوط بإعلاناتك</h3><p class="muted">حط Facebook Pixel وConversions API بنفسك، وتابع PageView وViewContent وAddToCart وInitiateCheckout وPurchase.</p></article>
+<article class="card"><h3>🧾 طلبات وعملاء</h3><p class="muted">قائمة طلبات، حالات، عملاء، منتجات، وتحليلات قمع من لوحة عربية بسيطة على الموبايل.</p></article>
+<article class="card"><h3>🔌 API للتكامل</h3><p class="muted">مفاتيح API للربط مع Agent أو نظامك، بدون وضع أسرار التاجر في المتصفح.</p></article>
+</section>
+<section id="start" class="grid">
+<article class="card"><h3>إنشاء حساب ومتجر مجانًا</h3>
+<form id="registerForm">
+<label>الاسم<input name="name" required autocomplete="name"></label>
+<label>البريد<input name="email" type="email" required autocomplete="email"></label>
+<label>كلمة المرور<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>اسم المتجر<input name="store" required></label>
+<label>رابط المتجر بالإنجليزية<input name="slug" dir="ltr" pattern="[a-z0-9-]{3,40}" placeholder="my-store" required></label>
+<button class="btn">إنشاء المتجر مجانًا</button></form>
+<p class="muted">عندك حساب؟ <a href="#" id="showLogin">سجل دخول</a></p>
+<form id="loginForm" class="hidden"><label>البريد<input name="email" type="email" required></label><label>كلمة المرور<input name="password" type="password" required></label><button class="btn ghost">دخول</button></form>
+</article>
+<article class="card warn"><h3>قبل ما تدفع</h3><p class="muted">تقدر تجهز منتجاتك وتربط Pixel وتشوف المتجر قبل الدفع. تأكيد الطلب للعميل يفضل مقفولًا من السيرفر لحد ما التفعيل السنوي يتم. الدفع محفظة مصر 250 جنيه أو PayPal بقيمة 5 دولار.</p><p class="muted">قراءة نتائج Ads Manager نفسها تحتاج صلاحية إعلانات من التاجر؛ Pixel وCAPI يرسلان الأحداث إلى حسابه.</p></article>
+</section>
+<main id="app" class="hidden">
+<div class="top"><div><h2 id="storeTitle"></h2><div class="muted" id="storeSlug"></div></div><button class="btn ghost" id="logout">خروج</button></div>
+<nav class="tabs" id="tabs"></nav><section id="view"></section>
+</main></div><div id="toast" class="toast hidden"></div>
+<script>
+const $=s=>document.querySelector(s); let token=localStorage.getItem('dokkan.v3.token')||'', store=null, tab='overview';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),4200)}
+async function api(path,method='GET',body){const r=await fetch(path,{method,headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d}
+$('#showLogin').onclick=e=>{e.preventDefault();$('#loginForm').classList.toggle('hidden')};
+$('#registerForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const a=await api('/api/auth/register','POST',{name:f.get('name'),email:f.get('email'),password:f.get('password')});token=a.token;localStorage.setItem('dokkan.v3.token',token);const s=await api('/api/stores','POST',{name:f.get('store'),slug:f.get('slug')});store=s.store;toast(s.message);showApp()}catch(err){toast(err.message)}};
+$('#loginForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const a=await api('/api/auth/login','POST',{email:f.get('email'),password:f.get('password')});token=a.token;localStorage.setItem('dokkan.v3.token',token);await boot()}catch(err){toast(err.message)}};
+$('#logout').onclick=()=>{token='';localStorage.removeItem('dokkan.v3.token');location.reload()};
+const tabs=[['overview','نظرة عامة'],['products','المنتجات'],['orders','الطلبات'],['customers','العملاء'],['wallet','التفعيل والدفع'],['meta','Meta Pixel'],['analytics','التحليلات'],['api','API']];
+function showApp(){$('#app').classList.remove('hidden');$('#storeTitle').textContent=store.name;$('#storeSlug').innerHTML='رابط المتجر: <code>'+esc(location.origin+'/?store='+store.slug)+'</code>';$('#tabs').innerHTML=tabs.map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;showApp()});render()}
+async function render(){const v=$('#view');v.innerHTML='<div class="card">جاري التحميل…</div>';try{
+ if(tab==='overview'){const d=await api(`/api/stores/${store.id}/overview`);store=d.store;v.innerHTML=`<div class="kpis"><div class="kpi">الطلبات<b>${d.kpi.orders}</b></div><div class="kpi">المبيعات<b>${d.kpi.revenue} ج</b></div><div class="kpi">المنتجات<b>${d.kpi.products}</b></div><div class="kpi">العملاء<b>${d.kpi.customers}</b></div><div class="kpi">التحويل<b>${d.conversion_rate}%</b></div></div><div class="card" style="margin-top:14px"><h3>حالة استقبال الطلبات</h3><p>${store.orders.active?'✅ مفعّل حتى '+new Date(store.orders.until).toLocaleDateString('ar-EG'):'⏸️ غير مفعّل — المتجر يعمل مجانًا ولا يستقبل طلبات قبل دفع 250 جنيه أو 5 دولار.'}</p><button class="btn" onclick="tab='wallet';showApp()">التفعيل والدفع</button></div>`}
+ if(tab==='products'){const d=await api(`/api/stores/${store.id}/products`);v.innerHTML=`<div class="card"><h3>منتج جديد</h3><form id="pf"><label>الاسم<input name="name" required></label><label>السعر بالجنيه<input name="price" type="number" min="1" required></label><label>الوصف<textarea name="description"></textarea></label><button class="btn">إضافة منتج</button></form></div><section class="grid">${d.products.map(p=>`<article class="card"><div class="prod">${esc(p.emoji)}</div><h3>${esc(p.name)}</h3><b>${p.price} جنيه</b><p class="muted">${esc(p.description)}</p></article>`).join('')||'<div class="card">لا منتجات بعد.</div>'}</section>`;$('#pf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await api(`/api/stores/${store.id}/products`,'POST',{name:f.get('name'),price:Number(f.get('price')),description:f.get('description')});toast('المنتج اتضاف');render()}}
+ if(tab==='orders'){const d=await api(`/api/stores/${store.id}/orders`);v.innerHTML=`<div class="scroll"><table><tr><th>الطلب</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th></tr>${d.orders.map(o=>`<tr><td>#${o.code}</td><td>${esc(o.customer)}<br><span class="muted">${esc(o.phone)}</span></td><td>${o.total} ج</td><td>${esc(o.status)}</td></tr>`).join('')||'<tr><td colspan="4">لا طلبات بعد.</td></tr>'}</table></div>`}
+ if(tab==='customers'){const d=await api(`/api/stores/${store.id}/customers`);v.innerHTML=`<div class="scroll"><table><tr><th>العميل</th><th>الموبايل</th><th>الطلبات</th><th>الإجمالي</th></tr>${d.customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${c.orders}</td><td>${c.total} ج</td></tr>`).join('')||'<tr><td colspan="4">لا عملاء بعد.</td></tr>'}</table></div>`}
+ if(tab==='wallet'){const d=await api(`/api/stores/${store.id}/wallet`);v.innerHTML=`<div class="card"><h3>تفعيل استقبال الطلبات سنة</h3><p class="muted">${esc(d.note)}</p><p>${d.activation.active?'✅ مفعّل حتى '+new Date(d.activation.until).toLocaleDateString('ar-EG'):'⏸️ غير مفعّل'}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="payWallet">محفظة مصر — 250 جنيه</button><button class="btn green" id="payPaypal">PayPal — $5</button></div><div id="payBox"></div></div>`;
+  const checkout=async method=>{const r=await api(`/api/stores/${store.id}/wallet/checkout`,'POST',{method});$('#payBox').innerHTML=`<p>${esc(r.next)}</p><p>رقم العملية: <code>${r.payment.id}</code></p><button class="btn ghost" id="confirmTest">تأكيد دفع تجريبي</button>`;$('#confirmTest').onclick=async()=>{const c=await api(`/api/stores/${store.id}/wallet/payments/${r.payment.id}/confirm-test`,'POST',{});toast('تم التفعيل حتى '+new Date(c.activation.until).toLocaleDateString('ar-EG'));render()}};
+  $('#payWallet').onclick=()=>checkout('egypt_wallet');$('#payPaypal').onclick=()=>checkout('paypal')}
+ if(tab==='meta'){const d=await api(`/api/stores/${store.id}/meta`);v.innerHTML=`<div class="card"><h3>ربط Meta</h3><p class="muted">${esc(d.limits)}</p><form id="mf"><label>Facebook Pixel ID<input name="pixel_id" dir="ltr" value="${esc(d.meta.pixel_id)}" placeholder="123456789012345"></label><label>Ad Account ID<input name="ad_account_id" dir="ltr" value="${esc(d.meta.ad_account_id)}" placeholder="act_123456789"></label><label>Conversions API Token<input name="capi_token" dir="ltr" type="password" placeholder="${d.meta.capi_configured?'محفوظ ومشفر — اتركه فارغًا للإبقاء عليه':'الصق التوكن من Events Manager'}"></label><label>Test Event Code<input name="test_event_code" dir="ltr" value="${esc(d.meta.test_event_code)}"></label><button class="btn">حفظ الربط</button></form><p><button class="btn ghost" id="testEvent">إرسال حدث اختبار</button></p><p class="muted">الأحداث: ${d.events.join(' · ')}</p></div>`;$('#mf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await api(`/api/stores/${store.id}/meta`,'PATCH',Object.fromEntries(f));toast('ربط Meta اتحفظ، والتوكن لا يظهر مرة أخرى');render()};$('#testEvent').onclick=async()=>{const r=await api(`/api/stores/${store.id}/meta/test-event`,'POST',{source_url:location.href});toast('حدث الاختبار: '+r.capi+' — '+r.hint)}}
+ if(tab==='analytics'){const d=await api(`/api/stores/${store.id}/analytics`);v.innerHTML=`<div class="kpis">${Object.entries(d.funnel).map(([k,n])=>`<div class="kpi">${k}<b>${n}</b></div>`).join('')}</div><div class="card" style="margin-top:14px"><h3>آخر أحداث Meta</h3><p class="muted">${d.meta_outbox.map(x=>esc(x.event_name)+' — '+esc(x.status)).join('<br>')||'لا أحداث مرسلة بعد. اربط Pixel وCAPI أولًا.'}</p></div>`}
+ if(tab==='api'){const d=await api(`/api/stores/${store.id}/api-keys`);v.innerHTML=`<div class="card"><h3>مفاتيح API</h3><p class="muted">للربط مع Agent أو نظامك. المفتاح يظهر مرة واحدة ولا يوضع في كود المتصفح.</p><form id="kf"><label>اسم التكامل<input name="name" placeholder="Agent الطلبات"></label><button class="btn">إنشاء مفتاح</button></form><div id="newKey"></div><p>${d.keys.map(k=>`<code>${esc(k.prefix)}…</code> ${esc(k.name)} ${k.revoked_at?'(ملغي)':''}`).join('<br>')||'لا مفاتيح بعد.'}</p></div>`;$('#kf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const r=await api(`/api/stores/${store.id}/api-keys`,'POST',{name:f.get('name')});$('#newKey').innerHTML=`<p>انسخه الآن:</p><code>${esc(r.api_key)}</code><p class="muted">${esc(r.warning)}</p>`}}
+}catch(err){v.innerHTML='<div class="card warn">'+esc(err.message)+'</div>'}}
+async function boot(){if(!token)return;try{const me=await api('/api/me');if(me.stores.length){store=me.stores[0];showApp()}}catch{token='';localStorage.removeItem('dokkan.v3.token')}}
+boot();
+</script></body></html>
