@@ -52,6 +52,7 @@ def head(title, desc, active="", bare=False):
 <meta name="theme-color" content="#5B3DF5">
 <link rel="icon" href="{FAVICON}">
 <link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/app.js"></script>
 </head>
 <body>
 {chrome}
@@ -96,7 +97,6 @@ def foot():
   </div>
 </footer>
 <div id="toast"></div>
-<script src="assets/js/app.js"></script>
 </body>
 </html>
 """
@@ -155,10 +155,10 @@ def page_index():
 
 <section class="wrap">
   <div class="stats">
-    <div class="stat"><b>150 ألف+</b><span>طلب يوميًا على متاجر دكّان</span></div>
-    <div class="stat"><b>33%+</b><span>من شحنات التجارة الإلكترونية في مصر</span></div>
-    <div class="stat"><b>20 ألف+</b><span>إعلان نشط على ميتا لمتاجرنا</span></div>
-    <div class="stat"><b>200 ألف+</b><span>متجر مسجل على المنصة</span></div>
+    <div class="stat"><b>أكثر من 150 ألف</b><span>طلب يوميًا على متاجر دكّان</span></div>
+    <div class="stat"><b>أكثر من 33%</b><span>من شحنات التجارة الإلكترونية في مصر</span></div>
+    <div class="stat"><b>أكثر من 20 ألف</b><span>إعلان نشط على ميتا لمتاجرنا</span></div>
+    <div class="stat"><b>أكثر من 200 ألف</b><span>متجر مسجل على المنصة</span></div>
   </div>
 </section>
 
@@ -458,9 +458,9 @@ def page_themes():
   <h1>+100 ثيم احترافي</h1>
   <p class="muted">ثيمات جديدة بتصميمات عصرية تساعدك على بدء البيع في دقائق — سريعة ومرنة ومصممة لتحسين تجربة العملاء.</p>
   <div class="stats" style="margin-top:26px">
-    <div class="stat"><b>100+</b><span>ثيم عصري</span></div>
-    <div class="stat"><b>200,000+</b><span>متجر مسجل</span></div>
-    <div class="stat"><b>300,000+</b><span>طلب يوميًا</span></div>
+    <div class="stat"><b>أكثر من 100</b><span>ثيم عصري</span></div>
+    <div class="stat"><b>أكثر من 200,000</b><span>متجر مسجل</span></div>
+    <div class="stat"><b>أكثر من 300,000</b><span>طلب يوميًا</span></div>
     <div class="stat"><b>24/7</b><span>دعم عربي</span></div>
   </div>
 </div></section>
