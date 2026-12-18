@@ -339,3 +339,27 @@ table.tbl tr:hover td{background:#FBFAFF}
 .badge-soon{background:var(--warn-soft);color:#8A5A00;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .kv:last-child{border:0}
+
+/* ---------- mobile fixes ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+@media(max-width:760px){
+  .shop-nav{height:auto;padding:10px 0;flex-wrap:wrap;gap:8px}
+  .shop-nav .brand{font-size:16px}
+  .shop-nav .brand .logo{width:32px;height:32px;font-size:17px}
+  #shopSearch{order:3;width:100%;max-width:none !important;margin:0 !important}
+  .shop-nav .cart-btn{order:2;margin-inline-start:auto}
+  .shop-hero{padding:30px 0}
+  .shop-hero h1{font-size:24px !important}
+  .cart-drawer{width:100%;max-width:100vw}
+  .pdp{grid-template-columns:1fr !important}
+  .phone-frame{width:100%}
+  .ai-out h3{font-size:18px}
+  .kpis{gap:10px}
+  .kpi b{font-size:19px}
+  .panel-head{padding:12px}
+  .toolbar input{min-width:0 !important;width:100%}
+  .prod .ph{height:150px}
+  .hero{padding:36px 0 24px}
+  h1.display{font-size:30px}
+  .auth-card{padding:22px}
+}
