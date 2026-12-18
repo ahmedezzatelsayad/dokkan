@@ -315,5 +315,10 @@
     el('mCancel').onclick = function () { el('modal').classList.remove('open'); };
   }
 
+  window.addEventListener('hashchange', function () {
+    var v = location.hash.slice(1);
+    if (v && views[v] && v !== view) { view = v; if (store) render(); }
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

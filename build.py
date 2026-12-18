@@ -694,7 +694,7 @@ def page_dashboard():
   </main>
 </div>
 <div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
-<script src="assets/js/dashboard.js?v=3"></script>
+<script src="assets/js/dashboard.js?v=4"></script>
 """
     return head("لوحة التحكم — دكّان", "لوحة تحكم متجرك: الطلبات، المنتجات، العملاء، الشحن، والثيمات.", "", bare=True) + body + "</body></html>"
 
